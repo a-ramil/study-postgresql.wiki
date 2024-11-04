@@ -25,4 +25,5 @@ docker exec -it 7dd9d0911025 bash
 Создаем конфиг файл `sudo bash -c "docker run -i --rm postgres:17 cat /usr/share/postgresql/postgresql.conf.sample > my-postgres.conf"`
 Удаляем контейнер (docker stop 7dd9d0911025 | docker rm 7dd9d0911025)
 Запускаем:
-`docker run -d  -p 5432:5432 --name PG_OTUS -e POSTGRES_PASSWORD=123 -v /var/lib/postgresql/data:/var/lib/postgresql/data -v "/var/lib/postgresql/my-postgres.conf":/var/postgresql/postgresql.conf postgres:17`
+`docker run -d  -p 5432:5432 --name PG_OTUS -e POSTGRES_PASSWORD=123 -v /var/lib/postgresql/data:/var/lib/postgresql/data -v "/var/lib/postgresql/my-postgres.conf":/var/postgresql/postgresql.conf postgres:17`\
+ContainerId: d6a8da888170 \
