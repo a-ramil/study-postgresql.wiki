@@ -34,7 +34,7 @@ ContainerId: d6a8da888170 \
 Запускаем `psql $psql_otus` и наконец получаем результат в консоли: `postgres=#`\
 
 ### Создаем таблицу с парой строк:
-`create table test(col1 int); insert into test(col1) values(1),(2); select * from test;` и получаем результат.\
+`create table test(col1 int); insert into test(col1) values(1),(2); select * from test;` и получаем результат.
 
 ### Проверяем подключение через DBeaver
 Получаем\
