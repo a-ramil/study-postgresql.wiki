@@ -24,7 +24,9 @@ docker exec -it 7dd9d0911025 bash
 Подключаемся `psql $psql_otus` и получаем ошибку `psql: error: connection to server at "localhost" (::1), port 5432 failed: Connection refused`.
 Т.е. нужно выставить listen_addresses = '*' в конфиге.\
 Создаем конфиг файл `sudo bash -c "docker run -i --rm postgres:17 cat /usr/share/postgresql/postgresql.conf.sample > my-postgres.conf"`
-Удаляем контейнер (docker stop 7dd9d0911025 | docker rm 7dd9d0911025)
+Удаляем контейнер 
+`docker stop 7dd9d0911025`\
+`docker rm 7dd9d0911025`\
 Запускаем:
 `docker run -d  -p 5432:5432 --name PG_OTUS -e POSTGRES_PASSWORD=123 -v /var/lib/postgresql/data:/var/lib/postgresql/data -v "/var/lib/postgresql/my-postgres.conf":/var/postgresql/postgresql.conf postgres:17`\
 ContainerId: d6a8da888170 \
@@ -41,3 +43,7 @@ ContainerId: d6a8da888170 \
 Server: PostgreSQL 17.0 (Debian 17.0-1.pgdg120+1)
 PostgreSQL 17.0 (Debian 17.0-1.pgdg120+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14) 12.2.0, 64-bit \
 Driver: PostgreSQL JDBC Driver 42.5.2
+
+### Удаляем контейнер
+`docker stop d6a8da888170`\
+`docker rm d6a8da888170`
