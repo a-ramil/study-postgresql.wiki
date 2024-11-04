@@ -27,3 +27,7 @@ docker exec -it 7dd9d0911025 bash
 Запускаем:
 `docker run -d  -p 5432:5432 --name PG_OTUS -e POSTGRES_PASSWORD=123 -v /var/lib/postgresql/data:/var/lib/postgresql/data -v "/var/lib/postgresql/my-postgres.conf":/var/postgresql/postgresql.conf postgres:17`\
 ContainerId: d6a8da888170 \
+Запускаем `psql $psql_otus` и опять ошибка `Connection refused`.\
+Решение найдено - надо добавить --network="host":\
+`alias psql="docker run -ti --network="host" --rm alpine/psql"`
+Запускаем `psql $psql_otus` и наконец получаем результат в консоли: `postgres=#`
