@@ -12,7 +12,7 @@
 `Yandex Cloud CLI 0.137.0 linux/amd64`\
 `yc PATH has been added to your '/home/ramil/.bashrc' profile`\
 `yc bash completion has been added to your '/home/ramil/.bashrc' profile.`\
-`Now we have zsh completion. Type "echo 'source /home/ramil/yandex-cloud/completion.zsh.inc' >>  ~/.zshrc" to install it. To complete installation, start a new shell (exec -l $SHELL) or type 'source "/home/ramil/.bashrc"' in the current one`\
+`Now we have zsh completion. Type "echo 'source /home/ramil/yandex-cloud/completion.zsh.inc' >>  ~/.zshrc" to install it. To complete installation, start a new shell (exec -l $SHELL) or type 'source "/home/ramil/.bashrc"' in the current one`
 
 Запустил команду установки под своим пользователем (ramil). Вышла ошибка:\
 `ERROR: unable to read file '/home/ramil/.ssh/id_rsa.pub'`\
