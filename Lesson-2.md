@@ -44,6 +44,6 @@ Server: PostgreSQL 17.0 (Debian 17.0-1.pgdg120+1)
 PostgreSQL 17.0 (Debian 17.0-1.pgdg120+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14) 12.2.0, 64-bit \
 Driver: PostgreSQL JDBC Driver 42.5.2
 
-### Удаляем контейнер
+### Удаляем контейнер с сервером
 `docker stop d6a8da888170`\
-`docker rm d6a8da888170`
+`docker rm d6a8da888170` \
