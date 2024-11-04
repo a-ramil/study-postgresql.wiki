@@ -3,19 +3,20 @@
 `ramil@DESKTOP-JJOAS20:~$ docker -v`\
 `Docker version 27.2.0, build 3ab4256`
 
-Создаем каталог \
+### Создаем каталог
 `sudo mkdir /var/lib/postgres`\
 `sudo mkdir /var/lib/postgres/data`
 
 поддиректорию data создали, т.к. есть коммент\
 `Important Note: when mounting a volume to /var/lib/postgresql, the /var/lib/postgresql/data path is a local volume from the container runtime, thus data is not persisted on the mounted volume.`
 
-Запустили контейнер \
+### Запустили контейнер 
 `docker run -d  -p 5432:5432 --name PG_OTUS -e POSTGRES_PASSWORD=123 -v /var/lib/postgresql/data:/var/lib/postgresql/data postgres:17`
 Проверил через `docker ps` что контейнер запущен. ContainerID 7dd9d0911025.
 Подключимся 
 docker exec -it 7dd9d0911025 bash
 
+### psql 
 Далее по условию домашнего задания нужно установить psql в другом контейнере для обращения к postgres. Для этого сразу установим alias:
 `alias psql="docker run -ti --rm alpine/psql"`\
 добавим конфиг подключения:\
@@ -30,4 +31,13 @@ ContainerId: d6a8da888170 \
 Запускаем `psql $psql_otus` и опять ошибка `Connection refused`.\
 Решение найдено - надо добавить --network="host":\
 `alias psql="docker run -ti --network="host" --rm alpine/psql"`
-Запускаем `psql $psql_otus` и наконец получаем результат в консоли: `postgres=#`
+Запускаем `psql $psql_otus` и наконец получаем результат в консоли: `postgres=#`\
+
+### Создаем таблицу с парой строк:
+`create table test(col1 int); insert into test(col1) values(1),(2); select * from test;` и получаем результат.\
+
+### Проверяем подключение через DBeaver
+Получаем\
+Server: PostgreSQL 17.0 (Debian 17.0-1.pgdg120+1)
+PostgreSQL 17.0 (Debian 17.0-1.pgdg120+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14) 12.2.0, 64-bit \
+Driver: PostgreSQL JDBC Driver 42.5.2
