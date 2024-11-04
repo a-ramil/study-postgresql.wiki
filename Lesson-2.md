@@ -47,4 +47,4 @@ Driver: PostgreSQL JDBC Driver 42.5.2
 ### Удаляем контейнер с сервером
 `docker stop d6a8da888170`\
 `docker rm d6a8da888170` \
-Создаем контейнер с сервером `docker run -d  -p 5432:5432 --name PG_OTUS -e POSTGRES_PASSWORD=123 -v /var/lib/postgresql/data:/var/lib/postgresql/data postgres:17`. Убедились через DBeaver что данные и сама таблица test остались.
+Создаем контейнер с сервером `docker run -d  -p 5432:5432 --name PG_OTUS -e POSTGRES_PASSWORD=123 -v /var/lib/postgresql/data:/var/lib/postgresql/data postgres:17`. Убедились через DBeaver что данные и сама таблица test остались. Через контейнер с клиентом тот же результат.
