@@ -4,4 +4,9 @@
 `Docker version 27.2.0, build 3ab4256`
 
 Создаем каталог \
-`sudo mkdir /var/lib/postgres`
+`sudo mkdir /var/lib/postgres`\
+`sudo mkdir /var/lib/postgres/data`
+
+поддиректорию data создали, т.к. есть коммент\
+`Important Note: when mounting a volume to /var/lib/postgresql, the /var/lib/postgresql/data path is a local volume from the container runtime, thus data is not persisted on the mounted volume.`
+
