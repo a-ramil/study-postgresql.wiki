@@ -19,5 +19,5 @@ docker exec -it 7dd9d0911025 bash
 Далее по условию домашнего задания нужно установить psql в другом контейнере для обращения к postgres. Для этого сразу установим alias:
 `alias psql="docker run -ti --rm alpine/psql"`\
 добавим конфиг подключения:\
-`export psql_otus="postgres://postgres:123@localhost:5432/psql?sslmode=require"`
+`export psql_otus="postgres://postgres:123@localhost:5432/psql"`
 
