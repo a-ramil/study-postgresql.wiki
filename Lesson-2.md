@@ -12,3 +12,5 @@
 
 Запустили контейнер \
 `docker run -d  -p 5432:5432 --name PG_OTUS -e POSTGRES_PASSWORD=123 -v /var/lib/postgresql/data:/var/lib/postgresql/data postgres:17`
+Проверил через `docker ps` что контейнер запущен.
+
