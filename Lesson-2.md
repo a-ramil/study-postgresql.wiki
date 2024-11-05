@@ -20,7 +20,7 @@ docker exec -it 7dd9d0911025 bash
 Далее по условию домашнего задания нужно установить psql в другом контейнере для обращения к postgres. Для этого сразу установим alias:
 `alias psql="docker run -ti --rm alpine/psql"`\
 добавим конфиг подключения:\
-`export psql_otus="postgres://postgres:123@localhost:5432/psql"`\
+`export psql_otus="postgres://postgres:123@localhost:5432"`\
 Подключаемся `psql $psql_otus` и получаем ошибку `psql: error: connection to server at "localhost" (::1), port 5432 failed: Connection refused`.
 Т.е. нужно выставить listen_addresses = '*' в конфиге.\
 Создаем конфиг файл `sudo bash -c "docker run -i --rm postgres:17 cat /usr/share/postgresql/postgresql.conf.sample > my-postgres.conf"`
