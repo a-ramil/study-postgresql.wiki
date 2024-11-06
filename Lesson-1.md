@@ -14,4 +14,13 @@ transaction_isolation | read committed
   `1 | ivan       | ivanov`<br />
   `2 | petr       | petrov`<br />
 `(2 rows)`<br />
-Это потому что транзакция в первой сессии не зафиксирована через COMMIT.
+Это потому что транзакция в первой сессии не зафиксирована через COMMIT. <br />
+`завершить первую транзакцию - commit;`
+`сделать select from persons во второй сессии`
+`видите ли вы новую запись и если да то почему?` <br />
+Вижу новую запись, т.к. транзакция в первой сессии зафиксирована.
+### 3
+`начать новые но уже repeatable read транзации - set transaction isolation level repeatable read;`
+`в первой сессии добавить новую запись insert into persons(first_name, second_name) values('sveta', 'svetova');`
+`сделать select* from persons во второй сессии*`
+`видите ли вы новую запись и если да то почему?` <br />
