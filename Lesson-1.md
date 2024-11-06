@@ -1,5 +1,5 @@
 ### 1 
-`посмотреть текущий уровень изоляции: show transaction isolation level`<br />
+`посмотреть текущий уровень изоляции: show transaction isolation level;`<br />
 transaction_isolation | read committed
 
 ### 2
@@ -37,4 +37,5 @@ transaction_isolation | read committed
 `завершить вторую транзакцию`
 `сделать select * from persons во второй сессии`
 `видите ли вы новую запись и если да то почему?` <br />
-Потому что обе транзакции зафиксированы.
+Потому что обе транзакции зафиксированы. <br />
+Наш уровень изоляции вернулся к тому что задан по-умолчанию - read commited. <br />
