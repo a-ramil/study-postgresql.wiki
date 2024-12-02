@@ -72,4 +72,12 @@ sudo apt-get -y install postgresql
 Ver Cluster Port Status Owner    Data directory              Log file
 17  main    5432 online postgres /var/lib/postgresql/17/main /var/log/postgresql/postgresql-17-main.log
 ````
-
+### Зайдем из под пользователя postgres в psql и сделаем произвольную таблицу с произвольным содержимым
+Сперва создадим конфиг подключения
+`export psql="postgres://postgres:postgres@localhost:5432"`
+Подключимся через psql psql $psql
+````
+postgres=# create table test(c1 text);
+postgres=# insert into test values('1');
+\q
+````
