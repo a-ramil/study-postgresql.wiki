@@ -1,4 +1,5 @@
-# Создадим ВМ
+### Создадим ВМ
+````
 yc compute instance create \
     --name pg-node \
     --ssh-key ~/.ssh/id_rsa.pub \
@@ -8,3 +9,67 @@ yc compute instance create \
     --cores 4 \
     --zone ru-central1-a \
     --hostname pg-node
+````
+Получили ответ:
+````
+id: fhm04ltrck372ses8g8g
+folder_id: b1go810tlntghfoofbsd
+created_at: "2024-12-02T15:15:00Z"
+name: pg-node
+zone_id: ru-central1-a
+platform_id: standard-v2
+resources:
+  memory: "17179869184"
+  cores: "4"
+  core_fraction: "100"
+status: RUNNING
+metadata_options:
+  gce_http_endpoint: ENABLED
+  aws_v1_http_endpoint: ENABLED
+  gce_http_token: ENABLED
+  aws_v1_http_token: DISABLED
+boot_disk:
+  mode: READ_WRITE
+  device_name: fhmummg1909nipo854ba
+  auto_delete: true
+  disk_id: fhmummg1909nipo854ba
+network_interfaces:
+  - index: "0"
+    mac_address: d0:0d:25:7b:b6:50
+    subnet_id: e9bj6fodu6lcqh3gqscr
+    primary_v4_address:
+      address: 10.128.0.32
+      one_to_one_nat:
+        address: 89.169.129.42
+        ip_version: IPV4
+serial_port_settings:
+  ssh_authorization: OS_LOGIN
+gpu_settings: {}
+fqdn: pg-node.ru-central1.internal
+scheduling_policy: {}
+network_settings:
+  type: STANDARD
+placement_policy: {}
+hardware_generation:
+  legacy_features:
+    pci_topology: PCI_TOPOLOGY_V1
+````
+### Поставим на нее PostgreSQL через sudo apt
+Зайдем на ВМ: <br />
+`ssh -l yc-user 89.169.129.42` <br />
+Выполним команду: 
+````
+sudo sh -c 'echo "deb http://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" > /etc/apt/sources.list.d/pgdg.list'
+
+wget --quiet -O - https://www.postgresql.org/media/keys/ACCC4CF8.asc | sudo apt-key add -
+
+sudo apt-get update
+sudo apt-get -y install postgresql
+````
+### Проверим что кластер запущен
+````sudo -u postgres pg_lsclusters````
+````
+Ver Cluster Port Status Owner    Data directory              Log file
+17  main    5432 online postgres /var/lib/postgresql/17/main /var/log/postgresql/postgresql-17-main.log
+````
+
