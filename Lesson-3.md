@@ -231,7 +231,7 @@ wget --quiet -O - https://www.postgresql.org/media/keys/ACCC4CF8.asc | sudo apt-
 sudo apt-get update
 sudo apt-get -y install postgresql
 ````
-### Проверим что кластер запущен
+Проверим что кластер запущен
 ````sudo -u postgres pg_lsclusters````
 ````
 Ver Cluster Port Status Owner    Data directory              Log file
