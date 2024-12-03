@@ -99,5 +99,33 @@ vda            100G
 └─vda2 ext4    100G /
 vdb             10G
 ````
-Указываем формат секционирования `sudo parted /dev/vdb mklabel gpt`
-И выделяем секцию `sudo parted -a opt /dev/vdb mkpart primary ext4 0% 100%`
+Указываем формат секционирования `sudo parted /dev/vdb mklabel gpt` <br />
+И выделяем секцию `sudo parted -a opt /dev/vdb mkpart primary ext4 0% 100%` <br />
+Далее перезагружаем ВМ, заново подключаемся и проверяем `lsblk`:
+````
+NAME   MAJ:MIN RM  SIZE RO TYPE MOUNTPOINT
+vda    252:0    0  100G  0 disk
+├─vda1 252:1    0    1M  0 part
+└─vda2 252:2    0  100G  0 part /
+vdb    252:16   0   10G  0 disk
+└─vdb1 252:17   0   10G  0 part
+````
+Создадим файловую систему `sudo mkfs.ext4 -L datapartition /dev/vdb1`:
+````
+mke2fs 1.45.5 (07-Jan-2020)
+Creating filesystem with 2620928 4k blocks and 655360 inodes
+Filesystem UUID: b4d0a28e-e944-4faf-bec3-589cf49de0e9
+Superblock backups stored on blocks:
+        32768, 98304, 163840, 229376, 294912, 819200, 884736, 1605632
+
+Allocating group tables: done
+Writing inode tables: done
+Creating journal (16384 blocks): done
+Writing superblocks and filesystem accounting information: done
+````
+Для монтирования диска создадим папку `sudo mkdir -p /mnt/data` <br />
+И подмонтируем `sudo mount -o defaults /dev/vdb1 /mnt/data` <br />
+
+
+### Сделаем пользователя postgres владельцем /mnt/data
+`sudo chown -R postgres:postgres /mnt/data/`
