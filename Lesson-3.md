@@ -126,6 +126,18 @@ Writing superblocks and filesystem accounting information: done
 Для монтирования диска создадим папку `sudo mkdir -p /mnt/data` <br />
 И подмонтируем `sudo mount -o defaults /dev/vdb1 /mnt/data` <br />
 
-
 ### Сделаем пользователя postgres владельцем /mnt/data
 `sudo chown -R postgres:postgres /mnt/data/`
+
+### Перенесем содержимое /var/lib/postgres/17 в /mnt/data
+Сперва остановим кластер `sudo -u postgres pg_ctlcluster 17 main stop` <br />
+и перенесем данные `mv /var/lib/postgresql/17 /mnt/data`
+### Попытаемся запустить кластер 
+`sudo -u postgres pg_ctlcluster 17 main start`
+````
+Error: /var/lib/postgresql/17/main is not accessible or does not exist
+````
+Ошибка из-за того что мы переместили директорию, но не указали новый путь в параметрах для postgresql.
+### Обновим конфигурационный параметр
+`sudo nano /etc/postgresql/17/main/postgresql.conf` <br />
+Укажем в параметре новый путь `data_directory = '/mnt/data/17/main'`
