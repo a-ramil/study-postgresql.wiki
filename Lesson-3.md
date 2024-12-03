@@ -73,7 +73,7 @@ Ver Cluster Port Status Owner    Data directory              Log file
 17  main    5432 online postgres /var/lib/postgresql/17/main /var/log/postgresql/postgresql-17-main.log
 ````
 ### Зайдем из под пользователя postgres в psql и сделаем произвольную таблицу с произвольным содержимым
-Создадим конфиг подключения
+Создадим переменную подключения
 `export psql="postgres://postgres:postgres@localhost:5432"`
 Подключимся через psql `psql $psql`
 ````
@@ -90,4 +90,14 @@ sudo -u postgres pg_ctlcluster 17 main stop
 Ver Cluster Port Status Owner    Data directory              Log file
 17  main    5432 down   postgres /var/lib/postgresql/17/main /var/log/postgresql/postgresql-17-main.log
 ```
-
+### Создадим новый диск к ВМ размером 10GB
+Добавили через админку яндекс-консоли диск, присоединили к ВМ и выполняем команду `sudo lsblk -o NAME,FSTYPE,SIZE,MOUNTPOINT,LABEL`:
+````
+NAME   FSTYPE  SIZE MOUNTPOINT LABEL
+vda            100G
+├─vda1           1M
+└─vda2 ext4    100G /
+vdb             10G
+````
+Указываем формат секционирования `sudo parted /dev/vdb mklabel gpt`
+И выделяем секцию `sudo parted -a opt /dev/vdb mkpart primary ext4 0% 100%`
