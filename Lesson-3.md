@@ -141,3 +141,21 @@ Error: /var/lib/postgresql/17/main is not accessible or does not exist
 ### Обновим конфигурационный параметр
 `sudo nano /etc/postgresql/17/main/postgresql.conf` <br />
 Укажем в параметре новый путь `data_directory = '/mnt/data/17/main'`
+### Попытаемся запустить кластер 
+`sudo -u postgres pg_ctlcluster 17 main start` <br />
+Проверим `sudo pg_lsclusters`: <br />
+````
+Ver Cluster Port Status Owner    Data directory    Log file
+17  main    5432 online postgres /mnt/data/17/main /var/log/postgresql/postgresql-17-main.log
+````
+Теперь кластер запущен, т.к. указали актуальную папку с данными для конфигурационного параметра data_directory.
+
+### Зайдем через через psql и проверим содержимое ранее созданной таблицы
+`sudo -u postgres psql $psql`:
+````
+postgres=# select * from test;
+ c1
+----
+ 1
+(1 row)
+````
